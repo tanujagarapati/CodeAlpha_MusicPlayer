@@ -1,0 +1,24 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Trebuchet MS", Verdana, sans-serif; background: #1f3a5f; color: #14233a; min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.player { width: 100%; max-width: 380px; background: #eef3f8; border-radius: 24px; padding: 24px; text-align: center; }
+.disc { width: 170px; height: 170px; margin: 0 auto 16px; border-radius: 50%; background: radial-gradient(circle, #eef3f8 0 6px, #f2b134 7px 34px, transparent 35px), repeating-radial-gradient(circle, #111a2b 0 3px, #273550 4px 5px); position: relative; animation: spin 4s linear infinite paused; }
+.disc::after { content: ""; position: absolute; top: 62px; left: 81px; width: 8px; height: 8px; border-radius: 50%; background: #14233a; }
+.disc.playing { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1rem; margin: 20px 0 8px; text-align: left; }
+#artist { color: #52627a; margin-bottom: 16px; }
+input[type=range] { width: 100%; accent-color: #1f3a5f; }
+.times { display: flex; justify-content: space-between; font-size: .8rem; }
+.controls { display: flex; justify-content: center; gap: 10px; margin: 16px 0; }
+button { font: inherit; cursor: pointer; border: 2px solid #1f3a5f; background: none; color: inherit; border-radius: 999px; padding: 8px 14px; transition: transform .15s, background .15s; }
+button:hover { transform: translateY(-2px); background: #dbe5f0; }
+.main, .main:hover { background: #f2b134; border-color: #f2b134; min-width: 90px; }
+.row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .9rem; }
+.row input[type=range] { flex: 1; }
+ol { list-style-position: inside; text-align: left; max-height: 160px; overflow-y: auto; }
+li { padding: 8px; border-radius: 8px; cursor: pointer; }
+li:hover { background: #dbe5f0; }
+li.active { background: #1f3a5f; color: #fff; }
+.add { display: block; margin-top: 12px; font-size: .85rem; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
